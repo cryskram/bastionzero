@@ -24,32 +24,16 @@
         {
           default = pkgs.mkShellNoCC {
             packages = with pkgs; [
-              terraform
-              tflint
-              jq
-              graphviz
-              google-cloud-sdk
-              just
-              ansible
-              go
-              gopls
-              golangci-lint
-              sops
-              age
-              openssh
-              tailscale
-              nixfmt
+              git just jq yq-go curl shellcheck yamllint
+              go gopls golangci-lint
+              terraform opentofu tflint awscli2
+              ansible ansible-lint
+              kubectl kind kubernetes-helm kustomize k9s kubeconform argocd
+              trivy
             ];
             shellHook = ''
-              echo "BastionZero GCP development shell"
-              export PATH="$HOME/.local/bin:$PATH"
-              echo "gcloud: $(gcloud version 2>/dev/null | head -n1)"
-              echo "Go: $(go version)"
-              if command -v terraform >/dev/null 2>&1; then
-                echo "Terraform: $(terraform version | head -n1)"
-              else
-                echo "Terraform: not installed yet; run scripts/install-terraform.sh"
-              fi
+                export AWS_PROFILE=floci-staging
+                echo "bastionzero devshell: terraform $(terraform version | head -1 | cut -d' ' -f2), kubectl $(kubectl version --client -o json | jq -r .clientVersion.gitVersion)"
             '';
           };
         }

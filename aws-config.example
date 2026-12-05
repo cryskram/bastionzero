@@ -1,0 +1,11 @@
+[profile floci-staging]
+region = us-east-1
+endpoint_url = http://localhost:4566
+aws_access_key_id = test
+aws_secret_access_key = test
+
+[profile floci-production]
+region = us-east-1
+endpoint_url = http://localhost:4567
+aws_access_key_id = test
+aws_secret_access_key = test

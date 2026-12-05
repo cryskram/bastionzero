@@ -1,0 +1,42 @@
+name: bastionzero
+
+x-floci: &floci
+  image: floci/floci:2.5.0
+  environment:
+    FLOCI_STORAGE_MODE: hybrid
+    FLOCI_STORAGE_PERSISTENT_PATH: /app/data
+  volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+  restart: unless-stopped
+
+services:
+  floci-staging:
+    <<: *floci
+    ports:
+      - "127.0.0.1:4566:4566"
+    volumes:
+      - floci-staging-data:/app/data
+
+  floci-production:
+    <<: *floci
+    ports:
+      - "127.0.0.1:4567:4566"
+    volumes:
+      - floci-production-data:/app/data
+
+  opsbeacon:
+    build:
+      context: ./app/opsbeacon
+      args:
+        VERSION: compose-dev
+    image: opsbeacon:compose-dev
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - opsbeacon-data:/data
+    restart: unless-stopped
+
+volumes:
+  floci-staging-data:
+  floci-production-data:
+  opsbeacon-data:

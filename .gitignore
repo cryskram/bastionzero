@@ -17,6 +17,7 @@ terraform.rc
 *.pem
 *.key
 ansible/.vault-pass
+ansible/inventories/*/hosts.yml
 vault-password-file
 
 # Build output

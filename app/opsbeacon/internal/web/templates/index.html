@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpsBeacon status</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:0 auto;padding:32px 16px;background:#101820;color:#edf4f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+article{border:1px solid #334550;background:#192630;border-radius:10px;padding:16px}
+.up{color:#65d6a2}.down{color:#ff8585}.pending{color:#f0c777}small,p{color:#a9bbc4}a{color:#8ed9e8}
+</style></head><body>
+<h1>OpsBeacon</h1><small>Build {{.Version}} · Updated {{.Updated}}</small>
+<main class="grid">{{range .Monitors}}<article><h2>{{.Name}}</h2>
+<strong class="{{.Status}}">{{.Status}}</strong>
+<p>24h uptime {{printf "%.2f" .Uptime24h}}% · avg {{printf "%.0f" .AvgLatency}} ms</p>
+<p><a href="{{.URL}}" rel="noreferrer">{{.URL}}</a></p></article>
+{{else}}<p>No monitors configured.</p>{{end}}</main>
+<p><a href="/api/v1/status">JSON status</a></p>
+</body></html>
